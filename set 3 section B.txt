@@ -1,0 +1,47 @@
+mysql> CREATE DATABASE IF NOT EXISTS store_db;
+Query OK, 1 row affected (0.23 sec)
+
+mysql> USE store_db;
+Database changed
+mysql> DROP DATABASE IF EXISTS store_db;
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> CREATE DATABASE store_db;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> USE store_db;
+Database changed
+mysql> -- Warning: deletes the existing products table and its data.
+mysql> DROP TABLE IF EXISTS products;
+Query OK, 0 rows affected, 1 warning (0.04 sec)
+
+mysql>
+mysql> CREATE TABLE products (
+    ->     product_id INT PRIMARY KEY,
+    ->     product_name VARCHAR(100),
+    ->     category VARCHAR(50),
+    ->     price DOUBLE,
+    ->     stock_quantity INT
+    -> );
+Query OK, 0 rows affected (0.22 sec)
+
+mysql> INSERT INTO products
+    -> (product_id, product_name, category, price, stock_quantity)
+    -> VALUES
+    -> (201, 'Laptop', 'Electronics', 45000, 10);
+Query OK, 1 row affected (0.06 sec)
+
+mysql> SELECT * FROM products
+    -> WHERE price > 1000;
++------------+--------------+-------------+-------+----------------+
+| product_id | product_name | category    | price | stock_quantity |
++------------+--------------+-------------+-------+----------------+
+|        201 | Laptop       | Electronics | 45000 |             10 |
++------------+--------------+-------------+-------+----------------+
+1 row in set (0.03 sec)
+
+mysql>
+
+mysql> UPDATE products
+    -> SET stock_quantity = 20
+    -> WHERE product_id = 201;
