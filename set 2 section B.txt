@@ -1,0 +1,50 @@
+mysql>
+mysql> CREATE DATABASE company_db;
+Query OK, 1 row affected (0.02 sec)
+
+mysql> USE company_db;
+Database changed
+mysql> USE company_db;
+Database changed
+mysql>
+mysql> CREATE TABLE IF NOT EXISTS employees (
+    ->     employee_id INT PRIMARY KEY,
+    ->     employee_name VARCHAR(100),
+    ->     designation VARCHAR(50),
+    ->     department VARCHAR(50),
+    ->     salary DOUBLE
+    -> );
+Query OK, 0 rows affected (0.23 sec)
+
+mysql> DESCRIBE employees;
++---------------+--------------+------+-----+---------+-------+
+| Field         | Type         | Null | Key | Default | Extra |
++---------------+--------------+------+-----+---------+-------+
+| employee_id   | int          | NO   | PRI | NULL    |       |
+| employee_name | varchar(100) | YES  |     | NULL    |       |
+| designation   | varchar(50)  | YES  |     | NULL    |       |
+| department    | varchar(50)  | YES  |     | NULL    |       |
+| salary        | double       | YES  |     | NULL    |       |
++---------------+--------------+------+-----+---------+-------+
+5 rows in set (0.11 sec)
+
+mysql> INSERT INTO employees
+    -> (employee_id, employee_name, designation, department, salary)
+    -> VALUES
+    -> (105, 'Rahul', 'Developer', 'IT', 35000);
+Query OK, 1 row affected (0.03 sec)
+
+mysql> SELECT * FROM employees
+    -> WHERE salary > 30000;
++-------------+---------------+-------------+------------+--------+
+| employee_id | employee_name | designation | department | salary |
++-------------+---------------+-------------+------------+--------+
+|         105 | Rahul         | Developer   | IT         |  35000 |
++-------------+---------------+-------------+------------+--------+
+1 row in set (0.01 sec)
+
+mysql> DELETE FROM employees
+    -> WHERE employee_id = 105;
+Query OK, 1 row affected (0.02 sec)
+
+mysql>
