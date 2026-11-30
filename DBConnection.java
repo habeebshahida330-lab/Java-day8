@@ -8,9 +8,9 @@ public class DBConnection {
     public static Connection getConnection()
             throws SQLException {
 
-        String url = "jdbc:mysql://localhost:3306/store_db";
+        String url = "jdbc:mysql://localhost:3306/student_db";
         String username = "root";
-        String password = "your_password";
+        String password = "admin@123";
 
         return DriverManager.getConnection(
                 url, username, password);
