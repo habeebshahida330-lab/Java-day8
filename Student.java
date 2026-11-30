@@ -1,0 +1,53 @@
+
+public class Student {
+
+    private int studentId;
+    private String studentName;
+    private double marks;
+
+    // Parameterized constructor
+    public Student(int studentId, String studentName,
+                   double marks) {
+        this.studentId = studentId;
+        this.studentName = studentName;
+        this.marks = marks;
+    }
+
+    // Getters
+    public int getStudentId() {
+        return studentId;
+    }
+
+    public String getStudentName() {
+        return studentName;
+    }
+
+    public double getMarks() {
+        return marks;
+    }
+
+    // Setters
+    public void setStudentId(int studentId) {
+        this.studentId = studentId;
+    }
+
+    public void setStudentName(String studentName) {
+        this.studentName = studentName;
+    }
+
+    public void setMarks(double marks) {
+        this.marks = marks;
+    }
+
+    // Display student information
+    public void displayDetails() {
+        System.out.println("Student ID: " + studentId);
+        System.out.println("Student Name: " + studentName);
+        System.out.println("Marks: " + marks);
+    }
+
+    public static void main(String[] args) {
+        Student s = new Student(101, "Divya", 88.5);
+        s.displayDetails();
+    }
+}

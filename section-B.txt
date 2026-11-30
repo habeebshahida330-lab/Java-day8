@@ -1,0 +1,101 @@
+mysql> show databases;
++---------------------+
+| Database            |
++---------------------+
+| attendance_db       |
+| bank_db             |
+| college             |
+| college_db          |
+| college_management  |
+| company             |
+| company_db          |
+| company_management  |
+| companydb           |
+| electricity_db      |
+| employee_db         |
+| hospital_db         |
+| hospitalcare_db     |
+| information_schema  |
+| inventory_db        |
+| library_db          |
+| login_db            |
+| mysql               |
+| online_order_db     |
+| performance_schema  |
+| product_db          |
+| retail_store        |
+| shopnest_db         |
+| shopping_management |
+| std                 |
+| stud_db             |
+| student_academic_db |
+| studentdb           |
+| sys                 |
++---------------------+
+29 rows in set (0.14 sec)
+
+mysql> use college_db;
+Database changed
+mysql> show tables;
++----------------------+
+| Tables_in_college_db |
++----------------------+
+| exam_results         |
+| students             |
++----------------------+
+2 rows in set (0.06 sec)
+
+mysql> select * from students;
++-----------+-------------+------+------------------+-----------------+
+| studentId | studentName | age  | department       | email           |
++-----------+-------------+------+------------------+-----------------+
+|       101 | Divya       |   20 | Data Science     | divya@gmail.com |
+|       102 | Rahul       |   21 | Computer Science | rahul@gmail.com |
++-----------+-------------+------+------------------+-----------------+
+2 rows in set (0.04 sec)
+
+mysql> USE college_db;
+Database changed
+mysql>
+mysql> CREATE TABLE students (
+    ->     student_id INT PRIMARY KEY,
+    ->     student_name VARCHAR(100),
+    ->     age INT,
+    ->     department VARCHAR(50),
+    ->     marks DOUBLE
+    ->    );
+ERROR 1050 (42S01): Table 'students' already exists
+mysql> CREATE TABLE students1 (
+    ->     student_id INT PRIMARY KEY,
+    ->     student_name VARCHAR(100),
+    ->     age INT,
+    ->     department VARCHAR(50),
+    ->     marks DOUBLE
+    ->    );
+Query OK, 0 rows affected (0.35 sec)
+
+mysql> select * from students1;
+Empty set (0.04 sec)
+
+mysql> INSERT INTO students1
+    -> (student_id, student_name, age, department, marks)
+    -> VALUES
+    -> (101, 'Divya', 20, 'Data Science', 88.5);
+Query OK, 1 row affected (0.03 sec)
+
+mysql> SELECT * FROM students1
+    -> WHERE marks > 75;
++------------+--------------+------+--------------+-------+
+| student_id | student_name | age  | department   | marks |
++------------+--------------+------+--------------+-------+
+|        101 | Divya        |   20 | Data Science |  88.5 |
++------------+--------------+------+--------------+-------+
+1 row in set (0.07 sec)
+
+mysql> UPDATE students1
+    -> SET marks = 90
+    -> WHERE student_id = 101;
+Query OK, 1 row affected (0.03 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql>
